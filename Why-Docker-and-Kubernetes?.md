@@ -1,5 +1,3 @@
-## Why Docker and Kubernetes?
-
 So, why bet the farm on Docker and Kubernetes?
 
 ### Why Docker
