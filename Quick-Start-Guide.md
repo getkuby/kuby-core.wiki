@@ -1,0 +1,159 @@
+Getting your Rails app set up to work with Kuby is pretty straightforward. Here's a quick overview of the necessary steps:
+
+1. Choose a hosting provider
+1. Choose a Docker registry
+1. Add the Kuby gems to your bundle
+1. Configure Kuby
+1. Deploy!
+
+**NOTE**: Kuby is designed to work with Rails 5.1 and up.
+
+## Choosing a Provider
+
+The first step in deploying your app is to choose a hosting provider. At the time of this writing, Kuby supports DigitalOcean, Linode, Azure, and Amazon's EKS. Use your provider's dashboard to spin up a Kubernetes cluster. In most cases, this shouldn't involve more than a few button clicks, although for more customizable providers like EKS and Azure you might want to look for specific guides online.
+
+## Choosing a Docker Registry
+
+Kuby uses Docker to package up your application into a Docker _image_. Images are then pushed (i.e. uploaded) to something called a "registry." Registries host Docker images so they can be pulled (i.e. downloaded) by the servers that will eventually run them.
+
+Although there are a number of Docker registries available (some free and some paid), consider using the Gitlab registry. Gitlab's registry is free and unlimited. You don't have to host your code on Gitlab to take advantage of the registry either, but they're great for that too.
+
+## Adding Kuby to your Bundle
+
+Add the kuby-core gem and the corresponding gem for your chosen provider to your Rails application's Gemfile, for example:
+
+```ruby
+gem 'kuby-core', '< 1.0'
+gem 'kuby-digitalocean', '< 1.0'
+```
+
+Run `bundle install` to install the gems.
+
+## Configuring Kuby
+
+Kuby configuration is done via a [DSL](https://en.wikipedia.org/wiki/Domain-specific_language). There are two main sections, one for Docker and one for Kubernetes. Put the config into a Rails initializer, eg. config/initializers/kuby.rb.
+
+Here's what a complete config looks like:
+
+```ruby
+Kuby.define(:production) do
+  docker do
+    credentials do
+      username ENV['DOCKER_USERNAME']
+      password ENV['DOCKER_PASSWORD']
+      email ENV['DOCKER_EMAIL']
+    end
+
+    image_url 'registry.gitlab.com/username/repo'
+  end
+
+  kubernetes do
+    provider :digitalocean do
+      access_token ENV['DIGITALOCEAN_ACCESS_TOKEN']
+      cluster_id 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee'
+    end
+
+    add_plugin :rails_app do
+      hostname 'mywebsite.com'
+    end
+  end
+end
+```
+
+Let's go over this config in detail.
+
+### Deploy Environments
+
+The first line defines the _deploy environment_:
+
+```ruby
+Kuby.define(:production)
+```
+
+Deploy environments usually closely mirror your Rails environments. For example, you might create a new Rails environment called "staging" or "preprod" that's used to test production changes before they go live.
+
+If you're a small shop or hobbyist though, chances are the "production" deploy environment is all you need.
+
+### Configuring Docker
+
+Kuby can automatically "dockerize" your application. You just need to tell it where to push images and provide some credentials:
+
+```ruby
+docker do
+  credentials do
+    username ENV['DOCKER_USERNAME']
+    password ENV['DOCKER_PASSWORD']
+    email ENV['DOCKER_EMAIL']
+  end
+
+  image_url 'registry.gitlab.com/username/repo'
+end
+```
+
+The username, password, and email fields are used to authenticate with the Docker registry that hosts your images. For Gitlab, you'll need to create a [personal access token](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html) instead of your password. The `image_url` field is the full URL to your image, including the registry's domain.
+
+In the example above, the username, password, and email are all provided as environment variables. It's important to remember to **NEVER** hard-code sensitive information (like passwords) in your Kuby config or check it into source control (i.e. git). Consider using a tool like [dotenv](https://github.com/bkeepers/dotenv) to automatically load the variables from a file when your app starts (NOTE: don't check the .env file into git either!) or pull credentials straight from `Rails.application.credentials`.
+
+### Configuring Kubernetes
+
+Now that your app can be packaged up into a Docker image, it's time to use Kubernetes to run it. There are two top-level concerns in the Kubernetes section of your Kuby config: providers and plugins.
+
+#### Providers
+
+Each Kubernetes definition must have a provider configured. Providers correspond to the hosting provider you chose earlier. For example, you'll need to add the `:digitalocean` provider to deploy to a managed DigitalOcean Kubernetes cluster.
+
+```ruby
+kubernetes do
+  provider :digitalocean do
+    access_token ENV['DIGITALOCEAN_ACCESS_TOKEN']
+    cluster_id 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee'
+  end
+end
+```
+
+Kuby providers are distributed as individual rubygems. Add the one you need to your Gemfile, for example:
+
+```ruby
+gem 'kuby-digitalocean', '~> 0.1'
+```
+
+Providers can have different config options, so make sure you consult the gem's README for the provider you've chosen.
+
+#### Plugins
+
+Nearly all Kuby's functionality is provided via plugins. For example, simply add the `:rails_app` plugin to get your Rails app ready to deploy:
+
+```ruby
+add_plugin :rails_app
+```
+
+To indicate your app exists behind a particular domain name, specify the `hostname` option:
+
+```ruby
+add_plugin :rails_app do
+  hostname 'mywebsite.com'
+end
+```
+
+Configuring DNS to point to your Kubernetes cluster is outside the scope of this guide, but all the hosting providers should have tutorials readily available. For example, [here's the one](https://www.digitalocean.com/community/tutorials/how-to-point-to-digitalocean-nameservers-from-common-domain-registrars) from DigitalOcean.
+
+## Deploying
+
+Now that Kuby is configured and your Kubernetes cluster is ready, it's time to deploy!
+
+1. Build the Docker image
+
+    ```sh
+    bundle exec rake kuby:build
+    ```
+1. Push the Docker image to the container registry
+
+    ```sh
+    bundle exec rake kuby:push
+    ```
+1. Deploy!
+
+    ```sh
+    bundle exec rake kuby:deploy
+    ```
+1. Rejoice
