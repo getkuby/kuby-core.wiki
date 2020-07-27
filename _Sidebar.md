@@ -8,3 +8,4 @@
 
 # Customizing Kuby
 ### [Customizing the Docker Build](Customizing-the-Docker-Build)
+### [Customizing the Deploy](Customizing-the-Deploy)
