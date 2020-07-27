@@ -9,3 +9,8 @@
 # Customizing Kuby
 ### [Customizing the Docker Build](Customizing-the-Docker-Build)
 ### [Customizing the Deploy](Customizing-the-Deploy)
+### [Managing Secrets](Manging-Secrets)
+### [Working with Data Stores](Working-with-Data-Stores)
+### [SSL/TLS Certificates](SSL-TLS-Certificates)
+### [Creating Custom Resources](Creating-Custom-Resources)
+### [Creating Custom Plugins](Creating-Custom-Plugins)
