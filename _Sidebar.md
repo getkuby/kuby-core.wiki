@@ -1,11 +1,11 @@
 # Overview
 ### [Raison d'Etre](Raison-d'Etre)
 
- [Why Docker and Kubernetes?](Why-Docker-and-Kubernetes%3F)
+### [Why Docker and Kubernetes?](Why-Docker-and-Kubernetes%3F)
 
 # Getting Started
 ### [Quick Start Guide](Quick-Start-Guide)
 
- [After the Deploy](After-the-Deploy)
+### [After the Deploy](After-the-Deploy)
 
 # Customizing Kuby
