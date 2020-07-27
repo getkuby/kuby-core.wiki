@@ -1,4 +1,4 @@
-We've already seen the standard way to configure Kuby's Docker component (i.e. `docker do ... end` above), but there's a lot more you can do.
+We've already seen the standard way to configure Kuby's Docker component (i.e. the `docker do ... end` section), but there's a lot more you can do.
 
 ### Installing Additional Packages
 
