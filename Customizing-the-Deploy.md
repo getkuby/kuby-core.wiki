@@ -22,7 +22,7 @@ end
 
 You can also modify resources directly, since most of Kuby's resources are exposed publicly and are designed to be mutable. For example, here's how to change the name of your app's namespace object:
 
-```
+```ruby
 Kuby.define(:production) do
   kubernetes do
     plugin :rails_app do
