@@ -25,4 +25,21 @@ Kuby.define(:production) do
 end
 ```
 
-**NOTE**: Please don't hard-code secrets into your Kuby config as I have done in the example above. Read them from a file, pass them in as environment variables, or... do something else. The whole point of secrets is to keep them out of your code and therefore out of git.
+**NOTE**: Please don't hard-code secrets into your Kuby config as I have done in the example above. Read them from a file, pass them in as environment variables, or... do something else. The whole point of secrets is to keep them out of your code and therefore out of git. For example, try this instead:
+
+```ruby
+Kuby.define(:production) do
+  plugin(:rails_app) do
+    app_secrets do
+      add 'GMAIL_USERNAME', ENV['GMAIL_USERNAME']
+      add 'GMAIL_PASSWORD', ENV['GMAIL_PASSWORD']
+    end
+  end
+end
+```
+
+Then deploy like so:
+
+```bash
+GMAIL_USERNAME='foo@bar.com' GMAIL_PASSWORD='abc123' bundle exec rake kuby:deploy
+```
