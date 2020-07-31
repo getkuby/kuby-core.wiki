@@ -3,8 +3,8 @@ In Kubernetes, everything is a resource. Resources generally have a "kind" (eg. 
 1. **Namepace**: A Kubernetes namespace inside which all other resources are defined.
 1. **ServiceAccount**: An account permitted to make changes inside the namespace.
 1. **Service**: Defines an HTTP interface to your app and defines which ports should be exposed.
-1. **ConfigMap**: Contains configuration data your app needs to run, usually key/value pairs.
-1. **Secret**: Contains app "secrets", i.e. sensitive configuration data like 3rd party API keys, passwords, etc. By default, this only contains the contents of `RAILS_MASTER_KEY`.
+1. **ConfigMaps**: Contains configuration data your app needs to run, usually key/value pairs.
+1. **Secrets**: Contains app "secrets", i.e. sensitive configuration data like 3rd party API keys, passwords, etc. By default, this only contains the contents of `RAILS_MASTER_KEY`. A separate secret contains Docker image pull credentials.
 1. **Deployment**: Specifies how to deploy your app. Includes configuration for creating and migrating the database, as well as where to get the Docker image and how to safely restart the Rails server without dropping requests.
 1. **Ingress**: Defines how connections to your app will be made from the outside world.
 
