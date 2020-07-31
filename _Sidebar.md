@@ -8,7 +8,7 @@
 
 ## Customizing Kuby
 #### [Customizing the Docker Build](Customizing-the-Docker-Build)
-#### [Customizing the Deploy](Customizing-the-Deploy)
+#### [Customizing Kubernetes Resources](Customizing-Kubernetes-Resources)
 #### [Managing Secrets](Manging-Secrets)
 #### [Working with Data Stores](Working-with-Data-Stores)
 #### [SSL/TLS Certificates](SSL-TLS-Certificates)
