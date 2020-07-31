@@ -151,9 +151,16 @@ Now that Kuby is configured and your Kubernetes cluster is ready, it's time to d
     ```sh
     bundle exec rake kuby:push
     ```
+
+1. Set up your provider
+
+    ```sh
+    bundle exec rake kuby:setup
+    ```
+
 1. Deploy!
 
     ```sh
-    bundle exec rake kuby:deploy
+    RAILS_MASTER_KEY=<your master key> bundle exec rake kuby:deploy
     ```
 1. Rejoice
