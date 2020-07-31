@@ -1,1 +1,1 @@
-(Coming soon)
+Kuby uses the excellent [KubeDB](https://kubedb.com/) project to stand up databases using Kubernetes. It does so by inspecting your Rails app's database configuration. In other words, without any additional configuration, Kuby will automatically create a database using the same engine and login credentials you've defined in config/database.yml.
