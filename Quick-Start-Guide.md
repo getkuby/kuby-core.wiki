@@ -10,7 +10,7 @@ Getting your Rails app set up to work with Kuby is pretty straightforward. Here'
 
 ## Choosing a Provider
 
-The first step in deploying your app is to choose a hosting provider. At the time of this writing, Kuby supports DigitalOcean, Linode, Azure, and Amazon's EKS. Use your provider's dashboard to spin up a Kubernetes cluster. In most cases, this shouldn't involve more than a few button clicks, although for more customizable providers like EKS and Azure you might want to look for specific guides online.
+The first step in deploying your app is to choose a hosting provider. At the time of this writing, Kuby supports [DigitalOcean](https://github.com/getkuby/kuby-digitalocean), [Linode](https://github.com/getkuby/kuby-linode), [Azure](https://github.com/getkuby/kuby-azure), and Amazon's [EKS](https://github.com/getkuby/kuby-eks). Use your provider's dashboard to spin up a Kubernetes cluster. In most cases, this shouldn't involve more than a few button clicks, although for more customizable providers like EKS and Azure you might want to look for specific guides online.
 
 ## Choosing a Docker Registry
 
