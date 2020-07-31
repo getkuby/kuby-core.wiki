@@ -16,7 +16,7 @@ The first step in deploying your app is to choose a hosting provider. At the tim
 
 Kuby uses Docker to package up your application into a Docker _image_. Images are then pushed (i.e. uploaded) to something called a "registry." Registries host Docker images so they can be pulled (i.e. downloaded) by the servers that will eventually run them.
 
-Although there are a number of Docker registries available (some free and some paid), consider using the Gitlab registry. Gitlab's registry is free and unlimited. You don't have to host your code on Gitlab to take advantage of the registry either, but they're great for that too.
+Although there are a number of Docker registries available (some free and some paid), consider using the Gitlab registry. Gitlab's registry is free and unlimited. Oh, and a quick note: you don't have to host your code on Gitlab to take advantage of the registry, but they're great for that too.
 
 ## Adding Kuby to your Bundle
 
