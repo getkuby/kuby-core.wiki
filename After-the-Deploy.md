@@ -29,3 +29,17 @@ Establish a database console session by running:
 ```bash
 bundle exec rake kuby:remote:dbconsole
 ```
+
+### Other Useful Rake Tasks
+
+Print out the Dockerfile:
+
+```bash
+bundle exec rake kuby:dockerfile
+```
+
+Print out all your Kubernetes configs:
+
+```bash
+bundle exec rake kuby:resources
+```
