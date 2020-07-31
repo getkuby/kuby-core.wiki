@@ -86,3 +86,13 @@ Kuby.define(:production) do
   end
 end
 ```
+
+`Kuby::Docker::Dockerfile` objects respond to the following methods, which are mapped 1:1 to [Dockerfile instructions](https://docs.docker.com/engine/reference/builder/#format):
+
+1. `from(image_url, as: nil)`
+1. `workdir(path)`
+1. `env(key, value)`
+1. `run(command)`
+1. `copy(source, dest, from: nil)`
+1. `expose(port)`
+1. `cmd(command)`
