@@ -1,5 +1,9 @@
 Kuby uses the excellent [KubeDB](https://kubedb.com/) project to stand up databases using Kubernetes. It does so by inspecting your Rails app's database configuration. In other words, without any additional configuration, Kuby will automatically create a database using the same engine and login credentials you've defined in config/database.yml.
 
+### Migrations
+
+Migrations are run automatically on every deploy.
+
 ### Increasing Storage
 
 Kuby will instruct your database engine to persist data using whatever form of block (i.e. permanent) storage your provider supports. By default, Kuby asks for 10gb of storage space. If you need more, try this:
