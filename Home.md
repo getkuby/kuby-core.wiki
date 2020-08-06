@@ -1,1 +1,1 @@
-Welcome to the kuby-core wiki!
+Kuby offers a convention-over-configuration approach to deploying Rails apps.
