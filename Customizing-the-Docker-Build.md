@@ -1,6 +1,6 @@
 We've already seen the standard way to configure Kuby's Docker component (i.e. the `docker do ... end` section), but there's a lot more you can do.
 
-### Installing Additional Packages
+## Installing Additional Packages
 
 Kuby officially supports the Debian and Alpine distros of Linux for Docker images.
 
@@ -59,7 +59,7 @@ Kuby.define(:production) do
 end
 ```
 
-### Custom Build Phases
+## Custom Build Phases
 
 Kuby builds Docker images in 7 build phases:
 
