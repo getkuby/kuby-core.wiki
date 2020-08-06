@@ -43,3 +43,9 @@ Print out all your Kubernetes configs:
 ```bash
 bundle exec rake kuby:resources
 ```
+
+Run an arbitrary kubectl command:
+
+```bash
+bundle exec rake kuby:kubectl["command here"]
+```
