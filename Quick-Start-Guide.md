@@ -31,7 +31,7 @@ Run `bundle install` to install the gems.
 
 ## Configuring Kuby
 
-Kuby configuration is done via a [DSL](https://en.wikipedia.org/wiki/Domain-specific_language). There are two main sections, one for Docker and one for Kubernetes. Put the config into a Rails initializer, eg. config/initializers/kuby.rb.
+Kuby configuration is done via a [DSL](https://en.wikipedia.org/wiki/Domain-specific_language). There are two main sections, one for Docker and one for Kubernetes. Put the config into a file called kuby.rb in the root directory of your Rails app.
 
 Here's what a complete config looks like:
 
@@ -59,6 +59,18 @@ Kuby.define('my-app') do
       end
     end
   end
+end
+```
+
+Create a Rails initializer at config/initializers/kuby.rb that loads your Kuby config:
+
+```ruby
+begin
+  require 'kuby'
+rescue LoadError
+  # couldn't require kuby
+else
+  Kuby.load!
 end
 ```
 
