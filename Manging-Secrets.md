@@ -15,11 +15,13 @@ RAILS_MASTER_KEY='abc123' bundle exec rake kuby:deploy
 For those who would rather not use Rails' encrypted credentials store, Kuby allows adding custom secrets in the form of key/value pairs. These key/value pairs will appear as environment variables inside your running containers.
 
 ```ruby
-Kuby.define(:production) do
-  plugin(:rails_app) do
-    app_secrets do
-      add 'GMAIL_USERNAME', 'foo@bar.com'
-      add 'GMAIL_PASSWORD', '123abc'
+Kuby.define('my-app') do
+  environment(:production) do
+    plugin(:rails_app) do
+      app_secrets do
+        add 'GMAIL_USERNAME', 'foo@bar.com'
+        add 'GMAIL_PASSWORD', '123abc'
+      end
     end
   end
 end
@@ -28,11 +30,13 @@ end
 **NOTE**: Please don't hard-code secrets into your Kuby config as I have done in the example above. Read them from a file, pass them in as environment variables, or... do something else. The whole point of secrets is to keep them out of your code and therefore out of git. For example, try this instead:
 
 ```ruby
-Kuby.define(:production) do
-  plugin(:rails_app) do
-    app_secrets do
-      add 'GMAIL_USERNAME', ENV['GMAIL_USERNAME']
-      add 'GMAIL_PASSWORD', ENV['GMAIL_PASSWORD']
+Kuby.define('my-app') do
+  environment(:production) do
+    plugin(:rails_app) do
+      app_secrets do
+        add 'GMAIL_USERNAME', ENV['GMAIL_USERNAME']
+        add 'GMAIL_PASSWORD', ENV['GMAIL_PASSWORD']
+      end
     end
   end
 end
