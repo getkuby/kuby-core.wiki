@@ -12,5 +12,4 @@
 #### [Managing Secrets](Manging-Secrets)
 #### [Working with Data Stores](Working-with-Data-Stores)
 #### [TLS Certificates](TLS-Certificates)
-#### [Creating Custom Resources](Creating-Custom-Resources)
 #### [Creating Custom Plugins](Creating-Custom-Plugins)
