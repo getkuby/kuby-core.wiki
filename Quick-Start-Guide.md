@@ -65,13 +65,8 @@ end
 Create a Rails initializer at config/initializers/kuby.rb that loads your Kuby config:
 
 ```ruby
-begin
-  require 'kuby'
-rescue LoadError
-  # couldn't require kuby
-else
-  Kuby.load!
-end
+require 'kuby'
+Kuby.load!
 ```
 
 Let's go over this config in detail.
