@@ -1,6 +1,6 @@
 Secrets are defined as any sensitive configuration data your app needs to run. Secrets include things like 3rd-party API keys, usernames, and passwords. Kubernetes provides a special kind of object, appropriately called a `Secret`, to store secrets.
 
-### Rails' Encrypted Credentials
+## Rails' Encrypted Credentials
 
 Rails natively provides a way to manage secrets known as the [encrypted credentials](https://edgeguides.rubyonrails.org/security.html#custom-credentials) store. Credentials are encrypted with a master key and stored in config/credentials.yml.enc. Rather than convert this file into a Kubernetes secret, Kuby instead creates a secret that contains only the master key. When your app boots, Kubernetes makes the `RAILS_MASTER_KEY` environment variable available inside the container. Your app can use `Rails.application.credentials` as it normally would without any additional configuration.
 
@@ -10,7 +10,7 @@ During the deploy, Kuby will first attempt to read your master key from the `RAI
 RAILS_MASTER_KEY='abc123' bundle exec rake kuby:deploy
 ```
 
-### Custom Secrets
+## Custom Secrets
 
 For those who would rather not use Rails' encrypted credentials store, Kuby allows adding custom secrets in the form of key/value pairs. These key/value pairs will appear as environment variables inside your running containers.
 
