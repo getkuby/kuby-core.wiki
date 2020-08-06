@@ -11,9 +11,11 @@ Next, we tell Kuby to install imagemagick in the `docker` section of our Kuby co
 ```ruby
 Kuby.register_package('imagemagick')
 
-Kuby.define(:production) do
-  docker do
-    package_phase.add('imagemagick')
+Kuby.define('my-app') do
+  environment(:production) do
+    docker do
+      package_phase.add('imagemagick')
+    end
   end
 end
 ```
@@ -23,9 +25,11 @@ If the package we want to install has a different name under each of the Linux d
 ```ruby
 Kuby.register_package('dig', debian: 'dnsutils', alpine: 'bind-tools')
 
-Kuby.define(:production) do
-  docker do
-    package_phase.add('dig')
+Kuby.define('my-app') do
+  environment(:production) do
+    docker do
+      package_phase.add('dig')
+    end
   end
 end
 ```
@@ -52,9 +56,11 @@ end
 
 Kuby.register_package('watchman', WatchmanPackage)
 
-Kuby.define(:production) do
-  docker do
-    package_phase.add('watchman')
+Kuby.define('my-app') do
+  environment(:production) do
+    docker do
+      package_phase.add('watchman')
+    end
   end
 end
 ```
@@ -80,9 +86,11 @@ class GitCommitPhase
   end
 end
 
-Kuby.define(:production) do
-  docker do
-    insert :git_commit_phase, GitCommitPhase.new, after: :copy_phase
+Kuby.define('my-app') do
+  environment(:production) do
+    docker do
+      insert :git_commit_phase, GitCommitPhase.new, after: :copy_phase
+    end
   end
 end
 ```
