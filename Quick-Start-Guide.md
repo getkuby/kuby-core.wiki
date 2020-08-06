@@ -36,25 +36,27 @@ Kuby configuration is done via a [DSL](https://en.wikipedia.org/wiki/Domain-spec
 Here's what a complete config looks like:
 
 ```ruby
-Kuby.define(:production) do
-  docker do
-    credentials do
-      username ENV['DOCKER_USERNAME']
-      password ENV['DOCKER_PASSWORD']
-      email ENV['DOCKER_EMAIL']
+Kuby.define('my-app') do
+  environment(:production) do
+    docker do
+      credentials do
+        username ENV['DOCKER_USERNAME']
+        password ENV['DOCKER_PASSWORD']
+        email ENV['DOCKER_EMAIL']
+      end
+
+      image_url 'registry.gitlab.com/username/repo'
     end
 
-    image_url 'registry.gitlab.com/username/repo'
-  end
+    kubernetes do
+      provider :digitalocean do
+        access_token ENV['DIGITALOCEAN_ACCESS_TOKEN']
+        cluster_id 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee'
+      end
 
-  kubernetes do
-    provider :digitalocean do
-      access_token ENV['DIGITALOCEAN_ACCESS_TOKEN']
-      cluster_id 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee'
-    end
-
-    add_plugin :rails_app do
-      hostname 'mywebsite.com'
+      add_plugin :rails_app do
+        hostname 'mywebsite.com'
+      end
     end
   end
 end
@@ -64,10 +66,16 @@ Let's go over this config in detail.
 
 ### Deploy Environments
 
-The first line defines the _deploy environment_:
+The first line tells Kuby what you want to call your app:
 
 ```ruby
-Kuby.define(:production)
+Kuby.define('my-app')
+```
+
+The second line defines the _deploy environment_:
+
+```ruby
+environment(:production)
 ```
 
 Deploy environments usually closely mirror your Rails environments. For example, you might create a new Rails environment called "staging" or "preprod" that's used to test production changes before they go live.
