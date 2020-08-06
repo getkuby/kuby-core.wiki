@@ -1,6 +1,6 @@
 Kuby features a plugin system that makes it easy to add your own functionality. In fact, much of Kuby's own feature set is implemented as a series of plugins.
 
-### Anatomy of a Plugin
+## Anatomy of a Plugin
 
 Plugins are just Ruby classes that inherit from `Kuby::Kubernetes::Plugin`. The plugin interface, i.e. the methods plugins are expected to respond to, are summarized below.
 
@@ -18,7 +18,7 @@ Plugins are just Ruby classes that inherit from `Kuby::Kubernetes::Plugin`. The 
 1. `setup()`: Called during setup, i.e. whenever the `kuby:setup` rake task is executed.
 1. `resources()`: Expected to return an array of `KubeDSL::DSLObject` objects. See below for additional information regarding creating custom Kubernetes resource objects.
 
-### Registering Your Plugin
+## Registering Your Plugin
 
 Plugins must be registered with Kuby's plugin system before they can be used. Register your plugin like so:
 
@@ -26,7 +26,7 @@ Plugins must be registered with Kuby's plugin system before they can be used. Re
 Kuby.register_plugin(:my_plugin, MyPlugin)
 ```
 
-### Plugin Lifecycle Methods
+## Plugin Lifecycle Methods
 
 In addition to the methods described above, plugins should also respond to a series of lifecycle methods summarized below.
 
@@ -36,7 +36,7 @@ In addition to the methods described above, plugins should also respond to a ser
 1. `before_deploy(manifest)`: Called before deploying any resources. The `manifest` argument is an instance of `Kuby::Kubernetes::Manifest` and contains a list of all the Kubernetes resources Kuby intends to deploy.
 1. `after_deploy(manifest)`: Called after deploying all resources. The `manifest` argument is an instance of `Kuby::Kubernetes::Manifest` and contains a list of all the Kubernetes resources Kuby has just deployed.
 
-### Creating Custom Resources
+## Creating Custom Resources
 
 Kuby uses [KubeDSL](https://github.com/getkuby/kube-dsl) to define Kubernetes resources in Ruby code. KubeDSL is a complete representation of the Kubernetes schema, so it's possible to create any kind of Kubernetes resource. For example, here's a snippet of the code inside the Rails app plugin that creates a `ServiceAccount`:
 
