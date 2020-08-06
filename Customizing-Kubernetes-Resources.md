@@ -11,10 +11,12 @@ In Kubernetes, everything is a resource. Resources generally have a "kind" (eg. 
 Some functionality can be configured easily with flags or configuration options. For example, here's how to disable TLS for your Rails app (it's turned on by default):
 
 ```ruby
-Kuby.define(:production) do
-  kubernetes do
-    plugin :rails_app do
-      tls_enabled false
+Kuby.define('my-app') do
+  environment(:production) do
+    kubernetes do
+      plugin :rails_app do
+        tls_enabled false
+      end
     end
   end
 end
@@ -23,12 +25,14 @@ end
 You can also modify resources directly, since most of Kuby's resources are exposed publicly and are designed to be mutable. For example, here's how to change the name of your app's namespace object:
 
 ```ruby
-Kuby.define(:production) do
-  kubernetes do
-    plugin :rails_app do
-      namespace do
-        metadata do
-          name "helloworld"
+Kuby.define('my-app') do
+  environment(:production) do
+    kubernetes do
+      plugin :rails_app do
+        namespace do
+          metadata do
+            name "helloworld"
+          end
         end
       end
     end
