@@ -11,6 +11,6 @@
 #### [Customizing Kubernetes Resources](Customizing-Kubernetes-Resources)
 #### [Managing Secrets](Manging-Secrets)
 #### [Working with Data Stores](Working-with-Data-Stores)
-#### [SSL/TLS Certificates](SSL-TLS-Certificates)
+#### [TLS Certificates](TLS-Certificates)
 #### [Creating Custom Resources](Creating-Custom-Resources)
 #### [Creating Custom Plugins](Creating-Custom-Plugins)
