@@ -16,6 +16,8 @@ The first step in deploying your app is to choose a hosting provider. At the tim
 
 Kuby uses Docker to package up your application into a Docker _image_. Images are then pushed (i.e. uploaded) to something called a "registry." Registries host Docker images so they can be pulled (i.e. downloaded) by the servers that will eventually run them.
 
+### Docker Hub
+
 There are a number of Docker registries available, some free and some paid. Docker's own offering is called [Docker Hub](https://hub.docker.com/), the de-facto registry for open-source projects and commercial solutions alike. Images hosted on Docker Hub are referred to using an abbreviated URL without a hostname, i.e. `<username>/<repo>`. If you see an image referred to like this, it means it's hosted on Docker Hub.
 
 ### Gitlab
