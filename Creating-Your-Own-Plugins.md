@@ -2,7 +2,7 @@ Kuby features a plugin system that makes it easy to add your own functionality. 
 
 ## Anatomy of a Plugin
 
-Plugins are just Ruby classes that inherit from `Kuby::Kubernetes::Plugin`. The plugin interface, i.e. the methods plugins are expected to respond to, are summarized below.
+Plugins are just Ruby classes that inherit from `Kuby::Plugin`. The plugin interface, i.e. the methods plugins are expected to respond to, are summarized below.
 
 1. `configure(&block)`: Called when the plugin is added to a Kuby environment. In other words:
 
@@ -81,7 +81,7 @@ end
 The cert-manager plugin includes an instance of this new `ClusterIssuer` object in its list of Kubernetes resources. Here's an (abbreviated) version of the cert-manager plugin to show a complete example:
 
 ```ruby
-class CertManager < Kuby::Kubernetes::Plugin
+class CertManager < Kuby::Plugin
   def cluster_issuer
     @cluster_issuer ||= ClusterIssuer.new do
       metadata do
