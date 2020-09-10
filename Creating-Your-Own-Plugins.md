@@ -15,7 +15,7 @@ Plugins are just Ruby classes that inherit from `Kuby::Plugin`. The plugin inter
       end
     end
     ```
-1. `setup()`: Called during setup, i.e. whenever the `kuby:setup` rake task is executed.
+1. `setup()`: Called during setup, i.e. whenever the `kuby setup` command is executed.
 1. `resources()`: Expected to return an array of `KubeDSL::DSLObject` objects. See below for additional information regarding creating custom Kubernetes resource objects.
 
 ## Registering Your Plugin
