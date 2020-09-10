@@ -7,7 +7,7 @@ Rails natively provides a way to manage secrets known as the [encrypted credenti
 During the deploy, Kuby will first attempt to read your master key from the `RAILS_MASTER_KEY` environment variable and fall back to reading the contents of config/master.key. If neither exists, your secrets won't be accessible inside the container. As you'd expect, config/master.key is ignored by git, meaning config/master.key won't exist inside a fresh clone of your codebase. For that reason, make sure you store the master key in a secure location immediately after creating your app with `rails new`. To pass it in during the deploy, try something like this:
 
 ```bash
-RAILS_MASTER_KEY='abc123' bundle exec rake kuby:deploy
+RAILS_MASTER_KEY='abc123' bundle exec kuby -e production deploy
 ```
 
 ## Custom Secrets
@@ -45,5 +45,5 @@ end
 Then deploy like so:
 
 ```bash
-GMAIL_USERNAME='foo@bar.com' GMAIL_PASSWORD='abc123' bundle exec rake kuby:deploy
+GMAIL_USERNAME='foo@bar.com' GMAIL_PASSWORD='abc123' bundle exe kuby -e production deploy
 ```
