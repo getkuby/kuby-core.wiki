@@ -2,7 +2,7 @@ Great, you've deployed your app! Now what?
 
 First of all, you can always ask Kuby what's possible by running
 
-```
+```bash
 bundle exec kuby --help
 ```
 
