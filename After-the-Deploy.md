@@ -1,5 +1,11 @@
 Great, you've deployed your app! Now what?
 
+First of all, you can always ask Kuby what's possible by running
+
+```
+bundle exec kuby --help
+```
+
 Check the status of your deployment by running:
 
 ```bash
