@@ -171,23 +171,23 @@ Now that Kuby is configured and your Kubernetes cluster is ready, it's time to d
 1. Build the Docker image
 
     ```sh
-    bundle exec rake kuby:build
+    bundle exec kuby -e production build
     ```
 1. Push the Docker image to the container registry
 
     ```sh
-    bundle exec rake kuby:push
+    bundle exec kuby -e production push
     ```
 
 1. Set up your provider
 
     ```sh
-    bundle exec rake kuby:setup
+    bundle exec kuby -e production setup
     ```
 
 1. Deploy!
 
     ```sh
-    RAILS_MASTER_KEY=<your master key> bundle exec rake kuby:deploy
+    RAILS_MASTER_KEY=<your master key> bundle exec kuby -e production deploy
     ```
 1. Rejoice
