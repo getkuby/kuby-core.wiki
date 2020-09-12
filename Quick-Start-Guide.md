@@ -78,6 +78,11 @@ Kuby.define('my-app') do
 
       add_plugin :rails_app do
         hostname 'mywebsite.com'
+
+        database do
+          user app_creds[:DB_USER]
+          password app_creds[:DB_PASSWORD]
+        end
       end
     end
   end
