@@ -184,9 +184,13 @@ Configuring DNS to point to your Kubernetes cluster is outside the scope of this
 Finally, specify your database credentials:
 
 ```ruby
-database do
-  user app_creds[:DB_USER]
-  password app_creds[:DB_PASSWORD]
+add_plugin(:rails_app) do
+  hostname 'mywebsite.com'
+
+  database do
+    user app_creds[:DB_USER]
+    password app_creds[:DB_PASSWORD]
+  end
 end
 ```
 
