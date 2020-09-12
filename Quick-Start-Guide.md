@@ -10,7 +10,7 @@ Getting your Rails app set up to work with Kuby is pretty straightforward. Here'
 
 ## Installing Docker
 
-The easiest way to install Docker for MacOS and Windows is via [Docker Desktop](https://www.docker.com/products/docker-desktop). You will need Docker to complete the following steps.
+The easiest way to install Docker for MacOS and Windows is via [Docker Desktop](https://www.docker.com/products/docker-desktop). You will need Docker to build and push the Docker image for your application (described below).
 
 ## Choosing a Provider
 
