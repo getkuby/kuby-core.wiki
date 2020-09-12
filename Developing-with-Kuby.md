@@ -7,4 +7,17 @@ Kuby ships with a default environment called "development" that is capable of ru
 
 ## Getting Started
 
+1. If you haven't already, install [Docker Desktop](https://www.docker.com/products/docker-desktop).
+1. In Docker Desktop's preferences, click the Kubernetes tab, then check the "Enable Kubernetes" checkbox. It'll take a few minutes to spin up the cluster.
+1. Run `bundle exec kuby rails s`. Kuby will prompt you to setup your dev environment.
+1. Your Rails app should boot. Visit localhost:3000 in your browser as you normally would.
+
+### Installing Gems
+
+The setup steps above will automatically run `bundle install` to install all your gem dependencies inside Kubernetes. If you add or remove a gem afterwards however, You'll need to run `bundle install` manually:
+
+```ruby
+bundle exec kuby remote exec -- bundle install
+```
+
 ## Running Rails/Rake Tasks
