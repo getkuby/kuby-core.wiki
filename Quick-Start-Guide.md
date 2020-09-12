@@ -181,6 +181,15 @@ end
 
 Configuring DNS to point to your Kubernetes cluster is outside the scope of this guide, but all the hosting providers should have tutorials readily available. For example, [here's the one](https://www.digitalocean.com/community/tutorials/how-to-point-to-digitalocean-nameservers-from-common-domain-registrars) from DigitalOcean.
 
+Finally, specify your database credentials:
+
+```ruby
+database do
+  user app_creds[:DB_USER]
+  password app_creds[:DB_PASSWORD]
+end
+```
+
 ## Deploying
 
 Now that Kuby is configured and your Kubernetes cluster is ready, it's time to deploy!
