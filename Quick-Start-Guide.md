@@ -1,5 +1,6 @@
 Getting your Rails app set up to work with Kuby is pretty straightforward. Here's a quick overview of the necessary steps:
 
+1. Install Docker
 1. Choose a hosting provider
 1. Choose a Docker registry
 1. Add the Kuby gems to your bundle
