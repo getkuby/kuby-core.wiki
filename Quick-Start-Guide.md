@@ -158,7 +158,7 @@ end
 Kuby providers are distributed as individual rubygems. Add the one you need to your Gemfile, for example:
 
 ```ruby
-gem 'kuby-digitalocean', '~> 0.1'
+gem 'kuby-digitalocean', '< 1.0'
 ```
 
 Providers can have different config options, so make sure you consult the gem's README for the provider you've chosen.
