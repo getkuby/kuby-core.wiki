@@ -16,7 +16,7 @@ Kuby ships with a default environment called "development" that is capable of ru
 
 The setup steps above will automatically run `bundle install` to install all your gem dependencies inside Kubernetes. If you add or remove a gem afterwards however, You'll need to run `bundle install` manually:
 
-```ruby
+```bash
 bundle exec kuby remote exec -- bundle install
 ```
 
