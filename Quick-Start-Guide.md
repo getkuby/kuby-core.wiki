@@ -51,14 +51,14 @@ Here's what a complete config looks like:
 require 'active_support/core_ext'
 require 'active_support/encrypted_configuration'
 
-app_creds = ActiveSupport::EncryptedConfiguration.new(
-  config_path: File.join('config', 'credentials.yml.enc'),
-  key_path: File.join('config', 'master.key'),
-  env_key: 'RAILS_MASTER_KEY',
-  raise_if_missing_key: true
-)
-
 Kuby.define('my-app') do
+  app_creds = ActiveSupport::EncryptedConfiguration.new(
+    config_path: File.join('config', 'credentials.yml.enc'),
+    key_path: File.join('config', 'master.key'),
+    env_key: 'RAILS_MASTER_KEY',
+    raise_if_missing_key: true
+  )
+
   environment(:production) do
     docker do
       credentials do
@@ -95,13 +95,13 @@ Let's go over this config in detail.
 
 ### Deploy Environments
 
-NOTE: The very first part loads your Rails credentials file. Since your Rails environment may or may not be loaded when your Kuby config loads, we have to access Rails credentials manually.
-
 The first line tells Kuby what you want to call your app:
 
 ```ruby
 Kuby.define('my-app')
 ```
+
+**NOTE**: The next block loads your Rails credentials file. Since your Rails environment may or may not be loaded when your Kuby config loads, we have to access Rails credentials manually.
 
 The second line defines the _deploy environment_:
 
