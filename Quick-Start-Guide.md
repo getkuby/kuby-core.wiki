@@ -48,13 +48,23 @@ Kuby configuration is done via a [DSL](https://en.wikipedia.org/wiki/Domain-spec
 Here's what a complete config looks like:
 
 ```ruby
+require 'active_support/core_ext'
+require 'active_support/encrypted_configuration'
+
+app_creds = ActiveSupport::EncryptedConfiguration.new(
+  config_path: File.join('config', 'credentials.yml.enc'),
+  key_path: File.join('config', 'master.key'),
+  env_key: 'RAILS_MASTER_KEY',
+  raise_if_missing_key: true
+)
+
 Kuby.define('my-app') do
   environment(:production) do
     docker do
       credentials do
-        username ENV['DOCKER_USERNAME']
-        password ENV['DOCKER_PASSWORD']
-        email ENV['DOCKER_EMAIL']
+        username app_creds[:DOCKER_USERNAME]
+        password app_creds[:DOCKER_PASSWORD]
+        email app_creds[:DOCKER_EMAIL]
       end
 
       image_url 'registry.gitlab.com/username/repo'
@@ -62,7 +72,7 @@ Kuby.define('my-app') do
 
     kubernetes do
       provider :digitalocean do
-        access_token ENV['DIGITALOCEAN_ACCESS_TOKEN']
+        access_token app_creds[:DIGITALOCEAN_ACCESS_TOKEN]
         cluster_id 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee'
       end
 
@@ -84,6 +94,8 @@ Kuby.load!
 Let's go over this config in detail.
 
 ### Deploy Environments
+
+NOTE: The very first part loads your Rails credentials file. Since your Rails environment may or may not be loaded when your Kuby config loads, we have to access Rails credentials manually.
 
 The first line tells Kuby what you want to call your app:
 
@@ -108,9 +120,9 @@ Kuby can automatically "dockerize" your application. You just need to tell it wh
 ```ruby
 docker do
   credentials do
-    username ENV['DOCKER_USERNAME']
-    password ENV['DOCKER_PASSWORD']
-    email ENV['DOCKER_EMAIL']
+    username app_creds[:DOCKER_USERNAME]
+    password app_creds[:DOCKER_PASSWORD]
+    email app_creds[:DOCKER_EMAIL]
   end
 
   image_url 'registry.gitlab.com/username/repo'
@@ -132,7 +144,7 @@ Each Kubernetes definition must have a provider configured. Providers correspond
 ```ruby
 kubernetes do
   provider :digitalocean do
-    access_token ENV['DIGITALOCEAN_ACCESS_TOKEN']
+    access_token app_creds[:DIGITALOCEAN_ACCESS_TOKEN]
     cluster_id 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee'
   end
 end
