@@ -3,8 +3,6 @@ Kuby ships with a default environment called "development" that is capable of ru
 1. Your development environment more closely mirrors your production environment, leading to (hopefully) fewer configuration issues, etc.
 1. Kuby can automatically start up a database for your app, obviating the need to run one yourself.
 
-## How Development Works
-
 ## Getting Started
 
 1. If you haven't already, install [Docker Desktop](https://www.docker.com/products/docker-desktop).
@@ -21,3 +19,5 @@ bundle exec kuby remote exec -- bundle install
 ```
 
 ## Running Rails/Rake Tasks
+
+## How Development Works
