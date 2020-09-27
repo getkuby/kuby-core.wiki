@@ -4,8 +4,14 @@ One of Rails' most notorious mantras is "convention over configuration," i.e. sa
 
 ![Wile E. Coytote](coyote.jpg)
 
-Perhaps [Stefan Wintermeyer](https://twitter.com/wintermeyer) said it best during his appearance on the Ruby Rogues podcast, [episode 403](https://devchat.tv/ruby-rogues/rr-403-rails-needs-active-deployment-with-stefan-wintermeyer/):
+### Community Discourse
+
+In his appearance on the Ruby Rogues podcast, [episode 403](https://devchat.tv/ruby-rogues/rr-403-rails-needs-active-deployment-with-stefan-wintermeyer/), [Stefan Wintermeyer](https://twitter.com/wintermeyer) described how he sees the current Rails deployment story:
 
 > "In my experience, deployment is one of the major problems of normal Rails users. It is a big pain to set up a deployment system for a Rails application, and I don't see anything out there that makes it easier. [...] I believe that we lose quite a lot of companies and new developers on this step. Because everything else [is] so much easier with Rails. But that last step - and it's a super important step - is still super complicated."
+
+In the 2020 [Rails Community Survey](https://rails-hosting.com/2020/), participants were asked the question, "What are a few things you'd like to see happen in the Ruby on Rails community?" One of the common answers was "A more focused/standardized container-based approach for deploying Rails applications."
+
+### Kuby is Active Deployment
 
 Kuby's goal is to provide this missing piece of the Rails development story - a deployment mechanism with sane defaults that works for 90% of use cases. Kuby aims to be "Active Deployment" for Rails.
