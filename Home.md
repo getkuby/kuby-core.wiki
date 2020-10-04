@@ -1,1 +1,1 @@
-Kuby offers a convention-over-configuration approach to deploying Rails apps.
+Kuby is a convention-over-configuration deployment system for Rails apps. Visit [getkuby.io](https://getkuby.io) to get started.
